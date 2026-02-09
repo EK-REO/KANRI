@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不動産管理サービス</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            color: #f3f4f6;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .category {
+            border-radius: 20px;
+            padding: 32px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .category:nth-child(1) { animation-delay: 0.1s; }
+        .category:nth-child(2) { animation-delay: 0.2s; }
+        .category:nth-child(3) { animation-delay: 0.3s; }
+        .category:nth-child(4) { animation-delay: 0.4s; }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .category-blue {
+            border-left: 6px solid #3498db;
+        }
+        
+        .category-green {
+            border-left: 6px solid #2980b9;
+        }
+        
+        .category-orange {
+            border-left: 6px solid #3498db;
+        }
+        
+        .category-purple {
+            border-left: 6px solid #2980b9;
+        }
+        
+        .category h2 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .category h2 .icon {
+            font-size: 32px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateX(8px);
+            border-color: #3498db;
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card.selected {
+            border-color: #3498db;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            transform: scale(1.03);
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+        
+        .card-content {
+            flex: 1;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+        
+        .features {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid #3498db;
+            animation: fadeInUp 0.8s ease-out;
+            animation-delay: 0.5s;
+            animation-fill-mode: both;
+        }
+        
+        .features h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f7 100%);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #3498db;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+            border-color: #2980b9;
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-card h3 .icon {
+            font-size: 28px;
+        }
+        
+        .feature-card p {
+            font-size: 15px;
+            color: #34495e;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #f3f4f6;
+            animation: fadeIn 1s ease-out;
+            animation-delay: 0.8s;
+            animation-fill-mode: both;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .category {
+                padding: 24px;
+            }
+            
+            .features {
+                padding: 28px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .category h2 {
+                font-size: 20px;
+            }
+            
+            .features h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>不動産管理サービス</h1>
+            <p>賃貸管理・契約・現場対応・改善提案まで経験、実績、判断で支える管理業務の専門支援</p>
+        </div>
+
+        <div class="grid">
+            <!-- 賃貸管理サポート -->
+            <div class="category category-blue">
+                <h2><span class="icon">🏢</span>賃貸管理サポート</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">1</div>
+                        <div class="card-content">
+                            <div class="card-title">入居者対応</div>
+                            <div class="card-desc">日常のお問い合わせから契約更新まで、入居者との円滑なコミュニケーションを支援</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">2</div>
+                        <div class="card-content">
+                            <div class="card-title">日常管理業務</div>
+                            <div class="card-desc">巡回点検、清掃管理、共用部メンテナンスなど日々の管理業務を包括サポート</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">3</div>
+                        <div class="card-content">
+                            <div class="card-title">賃料回収・滞納対応</div>
+                            <div class="card-desc">適切な督促と法的手続きを含む、収益確保のための滞納管理</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 契約・法務サポート -->
+            <div class="category category-green">
+                <h2><span class="icon">📋</span>契約・法務サポート</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">4</div>
+                        <div class="card-content">
+                            <div class="card-title">契約書作成・審査</div>
+                            <div class="card-desc">法令準拠の賃貸借契約書作成、既存契約の適法性チェック</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">5</div>
+                        <div class="card-content">
+                            <div class="card-title">更新・解約手続き</div>
+                            <div class="card-desc">契約更新時の条件調整、解約時の原状回復・敷金精算対応</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">6</div>
+                        <div class="card-content">
+                            <div class="card-title">法令対応・コンプライアンス</div>
+                            <div class="card-desc">宅建業法、借地借家法等の法令遵守、トラブル予防　　　　　　　※法律判断や代理行為は弁護士の専門業務となるため、当事務所では対応しておりません。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 現場対応・トラブル解決 -->
+            <div class="category category-orange">
+                <h2><span class="icon">🔧</span>現場対応・トラブル解決</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">7</div>
+                        <div class="card-content">
+                            <div class="card-title">設備トラブル対応</div>
+                            <div class="card-desc">緊急修繕手配、設備業者との調整、迅速な問題解決</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">8</div>
+                        <div class="card-content">
+                            <div class="card-title">クレーム・苦情対応</div>
+                            <div class="card-desc">入居者間トラブル、騒音問題等の調停・解決支援</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">9</div>
+                        <div class="card-content">
+                            <div class="card-title">緊急時対応</div>
+                            <div class="card-desc">緊急対応体制の構築、災害時の初動対応サポート</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 経営改善・提案 -->
+            <div class="category category-purple">
+                <h2><span class="icon">💡</span>経営改善・提案</h2>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">10</div>
+                        <div class="card-content">
+                            <div class="card-title">収益性向上提案</div>
+                            <div class="card-desc">適正賃料設定、空室対策、リノベーション提案</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">11</div>
+                        <div class="card-content">
+                            <div class="card-title">管理効率化支援</div>
+                            <div class="card-desc">ITツール導入、業務フロー改善、コスト削減策</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <div class="card-number">12</div>
+                        <div class="card-content">
+                            <div class="card-title">長期運用計画策定</div>
+                            <div class="card-desc">修繕計画、資産価値維持のための戦略立案</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特徴 -->
+        <div class="features">
+            <h2>当事務所の特徴</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="icon">📖</span>確かな判断</h3>
+                    <p>すべての提案・対応において、法令や実務慣行に基づいた根拠を明示。オーナー様が安心して意思決定できる情報を提供します</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🎯</span>実務に即した支援</h3>
+                    <p>現場の実態を踏まえた、実践的で使える支援を提供。理論だけでなく、実際に機能する解決策をご提案します</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="icon">🔄</span>総合的サポート</h3>
+                    <p>管理業務の一部だけでなく、全体を見渡した包括的な支援が可能。ワンストップで不動産経営をサポートします</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 ＥＮＤＯ不動産事務所 All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(element) {
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                if (card !== element) {
+                    card.classList.remove('selected');
+                }
+            });
+            element.classList.toggle('selected');
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
